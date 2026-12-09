@@ -138,16 +138,6 @@ SEO: Proper heading structure (H1, H2), and meta descriptions targeting keywords
 
 Professional, reassuring, confident, and reliable for high-stakes institutional purchasing decisions. Use industry-specific terminology when describing product features (e.g., "colorfast," "durable institutional fabrics," "bulk order fulfillment").
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/836f1f5f-b158-42ce-b1b8-5566d6e4ac53).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
 ## Development
 
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).

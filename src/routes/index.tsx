@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Phone,
@@ -19,6 +19,9 @@ import {
   Building2,
   Factory,
   ArrowRight,
+  Sparkles,
+  Download,
+  FileText,
 } from "lucide-react";
 
 import heroImg from "@/assets/hero-uniforms.jpg";
@@ -27,6 +30,8 @@ import catSchool from "@/assets/cat-school.jpg";
 import catCorporate from "@/assets/cat-corporate.jpg";
 import catTextiles from "@/assets/cat-textiles.jpg";
 import factoryImg from "@/assets/factory.jpg";
+import { BrandLogo } from "@/components/BrandLogo";
+import { CatalogViewer } from "@/components/CatalogViewer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -76,6 +81,7 @@ const WHATSAPP = "https://wa.me/919865521313";
 const NAV = [
   { label: "Home", href: "#home" },
   { label: "Products", href: "#products" },
+  { label: "Catalogue", href: "#catalogue" },
   { label: "About Us", href: "#about" },
   { label: "Why Us", href: "#why" },
   { label: "Who We Serve", href: "#serve" },
@@ -90,6 +96,7 @@ function Home() {
         <Hero />
         <TrustStrip />
         <Products />
+        <CatalogViewer />
         <WhyUs />
         <WhoWeServe />
         <About />
@@ -109,16 +116,8 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-4 md:h-20">
-        <a href="#home" className="flex items-center gap-2 shrink-0">
-          <div className="grid h-9 w-9 place-items-center rounded-md bg-primary text-primary-foreground font-display font-bold">
-            B
-          </div>
-          <div className="flex flex-col leading-tight">
-            <span className="font-display text-base font-bold text-primary md:text-lg">Brahmas Garments</span>
-            <span className="hidden text-[11px] font-medium uppercase tracking-wider text-muted-foreground md:block">
-              Institutional Uniforms · Erode
-            </span>
-          </div>
+        <a href="#home" className="flex items-center shrink-0">
+          <BrandLogo size="md" />
         </a>
 
         <nav className="hidden items-center gap-7 lg:flex">
@@ -134,6 +133,15 @@ function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <a
+            href="/Brahmas_Garments_Catalog.pdf"
+            download="Brahmas_Garments_Catalog.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 text-xs font-semibold text-primary transition hover:bg-surface-2"
+          >
+            <FileText className="h-4 w-4 text-accent" /> PDF Catalogue
+          </a>
           <a
             href={`tel:${PHONE_INTL}`}
             className="flex items-center gap-2 text-sm font-semibold text-primary"
@@ -172,6 +180,16 @@ function Header() {
               </a>
             ))}
             <div className="mt-3 flex flex-col gap-2">
+              <a
+                href="/Brahmas_Garments_Catalog.pdf"
+                download="Brahmas_Garments_Catalog.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-primary"
+              >
+                <FileText className="h-4 w-4 text-accent" /> Download PDF Catalogue
+              </a>
               <a
                 href={`tel:${PHONE_INTL}`}
                 className="flex items-center justify-center gap-2 rounded-md border border-primary px-4 py-2.5 text-sm font-semibold text-primary"
@@ -218,12 +236,21 @@ function Hero() {
             manufactured at scale with reliable delivery across India.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#quote"
               className="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-lg shadow-black/10 transition hover:brightness-95"
             >
               Get a Free Quote <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="/Brahmas_Garments_Catalog.pdf"
+              download="Brahmas_Garments_Catalog.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+            >
+              <Download className="h-4 w-4 text-accent" /> Download PDF Catalogue
             </a>
             <a
               href={`tel:${PHONE_INTL}`}
@@ -286,20 +313,25 @@ function TrustStrip() {
 
 const PRODUCTS = [
   {
+    id: "medical",
     icon: Stethoscope,
     title: "Hospital & Medical Uniforms",
+    href: "/medical",
     img: catMedical,
     items: [
-      "Nurse dresses — custom sizing, multiple colors & fabrics",
-      "Doctor coats — classic white, professional fit",
-      "Hospital support staff uniforms & scrubs",
-      "Court staff uniforms",
+      "Nurse dresses — belted waist, contrast piping & practical pockets",
+      "Doctor coats — classic white, notch collar & three pockets",
+      "Staff coats — short sleeve, button front & patch pockets",
+      "Chudidar sets — kurta, churidar & dupatta in matching shades",
     ],
     tag: "Custom sizing · Durable institutional fabrics",
+    sampleCount: "4 Official Catalogue Samples",
   },
   {
+    id: "school",
     icon: GraduationCap,
     title: "School Uniforms",
+    href: "/school",
     img: catSchool,
     items: [
       "Full school uniform sets tailored to school designs",
@@ -308,30 +340,37 @@ const PRODUCTS = [
       "On-time academic-year delivery",
     ],
     tag: "Bulk stitching · School-specific colors",
+    sampleCount: "3 Stitched Samples",
   },
   {
+    id: "corporate",
     icon: Briefcase,
-    title: "Group Dresses & Corporate Wear",
+    title: "Staff, Office & Security Wear",
+    href: "/corporate",
     img: catCorporate,
     items: [
-      "Uniform sets for organizations & events",
-      "Team color matching & custom branding",
-      "Formal shirts, blazers and polos in bulk",
-      "Consistent finish across every unit",
+      "Ladies pant shirts — tailored short sleeve & formal trousers",
+      "Gents pant shirts — full sleeve shirt & dark formal trousers",
+      "Security uniforms — epaulettes, flap pockets & cargo trousers",
+      "Safari sets — four-pocket jacket with belt & matching trousers",
     ],
     tag: "Custom design · Bulk quantities",
+    sampleCount: "4 Official Catalogue Samples",
   },
   {
+    id: "textiles",
     icon: Package,
     title: "Hospital Textiles & Supplies",
+    href: "/textiles",
     img: catTextiles,
     items: [
-      "Blankets in institutional sizes",
-      "Pillow covers — standard hospital sizes",
+      "Hospital bedsheets — crisp white with contrast border hem",
+      "Blanket & pillow covers — soft thermal waffle weave & covers",
+      "Hospital patient gowns — comfortable overlap back & ties",
       "Thread & allied supplies (Type 17.2)",
-      "Reliable repeat supply for facilities",
     ],
     tag: "Institutional grade · Wholesale supply",
+    sampleCount: "3 Official Catalogue Samples",
   },
 ];
 
@@ -342,7 +381,7 @@ function Products() {
         <SectionHeader
           eyebrow="Products & Services"
           title="Manufactured for institutions, at scale"
-          subtitle="Custom-stitched uniforms and textiles for hospitals, schools, corporate teams and hospitality — priced only on request via wholesale quote."
+          subtitle="Custom-stitched uniforms and textiles for hospitals, schools, corporate teams and hospitality — click any category to inspect our stitched samples and specifications."
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -351,7 +390,7 @@ function Products() {
               key={p.title}
               className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition hover:shadow-md"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
+              <Link to={p.href} className="relative aspect-[16/10] overflow-hidden bg-surface-2 block">
                 <img
                   src={p.img}
                   alt={p.title}
@@ -363,9 +402,17 @@ function Products() {
                 <div className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-md bg-primary text-primary-foreground shadow-md">
                   <p.icon className="h-5 w-5" />
                 </div>
-              </div>
+                <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                  <Sparkles className="h-3.5 w-3.5 text-accent" />
+                  <span>{p.sampleCount}</span>
+                </div>
+              </Link>
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-display text-xl font-bold text-primary">{p.title}</h3>
+                <Link to={p.href}>
+                  <h3 className="font-display text-xl font-bold text-primary transition-colors hover:text-accent">
+                    {p.title}
+                  </h3>
+                </Link>
                 <ul className="mt-4 space-y-2.5">
                   {p.items.map((li) => (
                     <li key={li} className="flex gap-2.5 text-sm text-foreground/85">
@@ -377,15 +424,63 @@ function Products() {
                 <p className="mt-5 border-t border-border pt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {p.tag}
                 </p>
-                <a
-                  href="#quote"
-                  className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark"
-                >
-                  Request quote for this category <ArrowRight className="h-4 w-4" />
-                </a>
+
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <Link
+                    to={p.href}
+                    className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground shadow-sm transition hover:bg-primary-dark"
+                  >
+                    View Catalogue Samples <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href="#quote"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary"
+                  >
+                    Direct Quote <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Official Product Catalogue Download Callout */}
+        <div className="mt-12 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-primary to-primary-dark p-6 text-primary-foreground shadow-lg md:p-10">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-3 max-w-2xl">
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-accent/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">
+                  Official Document
+                </span>
+                <span className="text-xs text-white/70">A4 Printable Catalogue · 870 KB</span>
+              </div>
+              <h3 className="font-display text-2xl font-bold sm:text-3xl text-white">
+                Download Brahmas Garments Official Product Catalogue
+              </h3>
+              <p className="text-sm text-white/85 sm:text-base leading-relaxed">
+                Browse our complete institutional product range: nurse dresses, doctor coats, clinic staff coats, chudidar sets, office pant shirts, security uniforms, safari sets, and hospital textiles — manufactured with care in Erode, Tamil Nadu.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row shrink-0">
+              <a
+                href="/Brahmas_Garments_Catalog.pdf"
+                download="Brahmas_Garments_Catalog.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-md transition hover:brightness-95"
+              >
+                <Download className="h-4 w-4" /> Download PDF Catalogue
+              </a>
+              <a
+                href="/Brahmas_Garments_Catalog.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+              >
+                <FileText className="h-4 w-4" /> View Online
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -522,10 +617,42 @@ function About() {
 
 function QuoteForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    formData.append("access_key", "86ceff84-3d47-4509-8713-21b70ead3994");
+    formData.append("subject", "New Bulk Quote Request - Brahmas Garments Website");
+    formData.append("from_name", "Brahmas Garments Home Quote Form");
+
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setSubmitted(true);
+        form.reset();
+      } else {
+        const msg = data.message || "Submission failed. Please try again or contact us directly.";
+        setErrorMessage(msg);
+        alert("Error: " + msg);
+      }
+    } catch (error) {
+      setErrorMessage("Something went wrong while submitting. Please call or WhatsApp us directly.");
+      alert("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -559,7 +686,7 @@ function QuoteForm() {
             ))}
           </ul>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={`tel:${PHONE_INTL}`}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold hover:bg-white/10"
@@ -587,9 +714,21 @@ function QuoteForm() {
               <p className="mt-2 max-w-xs text-sm text-muted-foreground">
                 We've received your enquiry and will respond within 24 hours with wholesale pricing.
               </p>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="mt-6 rounded-md bg-surface px-4 py-2 text-xs font-semibold text-primary transition hover:bg-surface-2"
+              >
+                Submit Another Request
+              </button>
             </div>
           ) : (
             <form onSubmit={onSubmit} className="grid gap-4">
+              {errorMessage && (
+                <div className="rounded-md bg-destructive/10 p-3 text-xs font-medium text-destructive">
+                  {errorMessage}
+                </div>
+              )}
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Full Name" name="name" required />
                 <Field label="Company / Organization" name="company" required />
@@ -631,9 +770,16 @@ function QuoteForm() {
 
               <button
                 type="submit"
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-md hover:brightness-95"
+                disabled={isSubmitting}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-md hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-70"
               >
-                Submit Quote Request <ArrowRight className="h-4 w-4" />
+                {isSubmitting ? (
+                  <span>Sending Quote Request...</span>
+                ) : (
+                  <>
+                    <span>Submit Quote Request</span> <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
               </button>
               <p className="text-center text-xs text-muted-foreground">
                 We respond to all inquiries within 24 hours.
@@ -791,12 +937,7 @@ function Footer() {
     <footer className="bg-[oklch(0.20_0.03_260)] py-12 text-white/80">
       <div className="container-page grid gap-8 md:grid-cols-4">
         <div className="md:col-span-2">
-          <div className="flex items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-md bg-accent font-display font-bold text-accent-foreground">
-              B
-            </div>
-            <span className="font-display text-lg font-bold text-white">Brahmas Garments</span>
-          </div>
+          <BrandLogo variant="light" size="lg" showSubtitle={false} />
           <p className="mt-4 max-w-md text-sm text-white/70">
             Bulk manufacturer of institutional uniforms and hospital textiles. Custom sizing,
             wholesale rates, delivery across India — made in Erode, Tamil Nadu.
@@ -807,6 +948,17 @@ function Footer() {
             Quick Links
           </h4>
           <ul className="mt-4 space-y-2 text-sm">
+            <li>
+              <a
+                href="/Brahmas_Garments_Catalog.pdf"
+                download="Brahmas_Garments_Catalog.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 font-semibold text-accent hover:underline"
+              >
+                <FileText className="h-3.5 w-3.5" /> PDF Catalogue (A4)
+              </a>
+            </li>
             {NAV.map((n) => (
               <li key={n.href}>
                 <a href={n.href} className="hover:text-accent">{n.label}</a>

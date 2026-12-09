@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E4B8F" />
+      <stop offset="100%" stop-color="#0F2852" />
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="28" y1="20" x2="52" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2BA4B5" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer squircle -->
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.35" />
+
+  <!-- Monogram BG -->
+  <text x="9" y="44" font-family="'Montserrat', 'Inter', system-ui, sans-serif" font-weight="900" font-size="31" fill="#FFFFFF" letter-spacing="-1">B</text>
+  <text x="31" y="44" font-family="'Montserrat', 'Inter', system-ui, sans-serif" font-weight="900" font-size="31" fill="url(#tealGrad)" letter-spacing="-1">G</text>
+  
+  <!-- Stitch accent dot -->
+  <circle cx="54" cy="41" r="3.2" fill="#38BDF8" />
+</svg>
