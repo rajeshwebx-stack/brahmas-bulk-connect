@@ -13,8 +13,9 @@ dist-ssr
 .output
 .vinxi
 .tanstack/**
-# Nitro / Vercel
+# Nitro / Vercel / Netlify
 .vercel
+.netlify
 .nitro
 *.local
 
